@@ -21,7 +21,7 @@ import kotlinproject.shared.generated.resources.compose_multiplatform
 
 @Composable
 @Preview
-fun App() {
+fun App(isDebug: Boolean) {
     MaterialTheme {
         var showContent by remember { mutableStateOf(false) }
         Column(
@@ -31,6 +31,8 @@ fun App() {
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            Text("Is debug? $isDebug")
+
             Button(onClick = { showContent = !showContent }) {
                 Text("Click me!")
             }
